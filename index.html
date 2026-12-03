@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -348,7 +348,7 @@ label {
   margin:19px 0 8px;
 }
 
-input,textarea {
+input,textarea,select {
   width:100%;
   border:1px solid #d9c9b1;
   border-radius:4px;
@@ -359,7 +359,7 @@ input,textarea {
   outline:none;
 }
 
-input:focus,textarea:focus {
+input:focus,textarea:focus,select:focus {
   border-color:#b77b75;
   box-shadow:0 0 0 3px #d8756920;
 }
@@ -532,18 +532,163 @@ canvas {
   margin-top:10px;
 }
 
+/* LITTLE FREQUENCIES */
+
+.playlist-section {
+  margin-top:35px;
+  padding:clamp(20px,5vw,34px);
+  background:rgba(251,243,228,.97);
+  color:var(--ink);
+  border:1px solid #d9c7a7;
+  border-radius:5px;
+  box-shadow:0 20px 55px #080f2055;
+  position:relative;
+}
+
+.playlist-heading {
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.playlist-heading .mini {
+  color:#a27c69;
+  font:11px "Special Elite",monospace;
+  letter-spacing:2px;
+}
+
+.playlist-heading h2 {
+  font:500 clamp(32px,7vw,43px) "Playfair Display",serif;
+  color:#25344c;
+  margin:10px 0;
+}
+
+.playlist-heading p {
+  color:#897b78;
+  font-size:13px;
+  margin:0;
+}
+
+.playlist-form {
+  padding:18px;
+  background:#fffaf0;
+  border:1px dashed #cdbb9e;
+  margin-bottom:28px;
+}
+
+.playlist-form h3 {
+  font:italic 21px "Playfair Display",serif;
+  color:#34435b;
+  margin:0 0 8px;
+}
+
+.playlist-help {
+  font-size:12px;
+  color:#958477;
+  line-height:1.8;
+  margin:0 0 12px;
+}
+
+.playlist-form input[type=file] {
+  font-size:12px;
+}
+
+.playlist-form input[type=checkbox] {
+  width:auto;
+  margin-left:7px;
+  accent-color:#263c60;
+}
+
+.rights-label {
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  font:12px "Vazirmatn",sans-serif;
+  letter-spacing:0;
+  text-transform:none;
+  line-height:1.8;
+  color:#776b68;
+}
+
+.rights-label input {
+  flex:0 0 auto;
+  margin-top:5px;
+}
+
+.track-send {
+  width:100%;
+  margin-top:18px;
+}
+
+.playlist-status {
+  min-height:22px;
+  margin:12px 0 0;
+  font-size:12px;
+  line-height:1.8;
+  color:#8a716b;
+  text-align:center;
+}
+
+.playlist-list-title {
+  color:#34435b;
+  font:italic 24px "Playfair Display",serif;
+  margin:25px 0 12px;
+}
+
+.public-track {
+  background:#fffdf7;
+  border:1px solid #dfd1b9;
+  border-radius:5px;
+  padding:15px;
+  margin:12px 0;
+}
+
+.public-track strong {
+  display:block;
+  color:#263c60;
+  font-size:15px;
+  margin-bottom:5px;
+}
+
+.public-track small {
+  color:#9a887b;
+  font-size:11px;
+}
+
+.public-track audio {
+  width:100%;
+  margin-top:12px;
+}
+
+.public-track iframe {
+  width:100%;
+  height:200px;
+  border:0;
+  border-radius:7px;
+  margin-top:12px;
+}
+
+.empty-playlist {
+  color:#998a7d;
+  font-size:13px;
+  text-align:center;
+  padding:18px 8px;
+  background:#fffaf0;
+  border:1px dashed #dfd1b9;
+}
+
 @media(max-width:480px) {
   .wrap {padding-top:25px}
   .topline {font-size:9px}
   .envelope-button {height:205px}
   .envelope {inset:30px 0 0}
+  .playlist-section {padding:20px 15px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- MUSIC -->
+<!-- BACKGROUND MUSIC -->
 <audio id="everlastAudio" loop preload="auto">
   <source src="Will%20Van%20De%20Crommert%20-%20Everlast%20Epic%20Vocal.mp3" type="audio/mpeg">
 </audio>
@@ -587,6 +732,7 @@ canvas {
     <div class="open-hint" id="openHint">✧ برای باز کردن، روی پاکت بزن ✧</div>
   </section>
 
+  <!-- LETTER FORM -->
   <section class="form-card" id="formCard">
 
     <div id="formView">
@@ -656,6 +802,87 @@ canvas {
 
   </section>
 
+  <!-- PUBLIC PLAYLIST -->
+  <section class="playlist-section" id="littleFrequencies">
+
+    <div class="playlist-heading">
+      <div class="mini">A LITTLE CORNER OF MUSIC</div>
+      <h2>Little Frequencies</h2>
+      <p>آهنگ‌هایی که آدم‌ها دوست داشتن با بقیه قسمت کنن. ♫</p>
+    </div>
+
+    <form class="playlist-form" id="trackForm">
+
+      <h3>یک آهنگ به اینجا اضافه کن...</h3>
+      <p class="playlist-help">
+        می‌تونی لینک یوتیوب بفرستی یا یک فایل صوتی بارگذاری کنی.
+        آهنگ بعد از بررسی مدیر در پلی‌لیست عمومی قرار می‌گیره.
+      </p>
+
+      <label for="trackSender">اسمت</label>
+      <input
+        id="trackSender"
+        type="text"
+        maxlength="60"
+        placeholder="اسمت یا یک اسم مستعار"
+        required
+      >
+
+      <label for="trackTitle">اسم آهنگ</label>
+      <input
+        id="trackTitle"
+        type="text"
+        maxlength="120"
+        placeholder="نام آهنگ و خواننده"
+        required
+      >
+
+      <label for="trackSource">روش ارسال آهنگ</label>
+      <select id="trackSource" required>
+        <option value="youtube">لینک YouTube</option>
+        <option value="upload">فایل صوتی از گوشی یا دستگاه</option>
+      </select>
+
+      <div id="youtubeField">
+        <label for="youtubeUrl">لینک آهنگ در YouTube</label>
+        <input
+          id="youtubeUrl"
+          type="url"
+          placeholder="https://www.youtube.com/watch?v=..."
+        >
+      </div>
+
+      <div id="uploadField" hidden>
+        <label for="audioFile">انتخاب فایل صوتی</label>
+        <input
+          id="audioFile"
+          type="file"
+          accept="audio/*"
+        >
+        <p class="playlist-help">حداکثر حجم فایل: ۲۰ مگابایت · فقط فایل صوتی</p>
+      </div>
+
+      <label class="rights-label">
+        <input id="rightsConfirm" type="checkbox" required>
+        <span>تأیید می‌کنم اجازه دارم این آهنگ را برای پخش عمومی به اشتراک بگذارم.</span>
+      </label>
+
+      <button class="send track-send" id="trackSubmit" type="submit">
+        فرستادن آهنگ ♡
+      </button>
+
+      <p class="playlist-status" id="trackFormStatus" role="status"></p>
+
+    </form>
+
+    <h3 class="playlist-list-title">آهنگ‌های اینجا ♡</h3>
+
+    <div id="publicTracks">
+      <div class="empty-playlist">در حال پیدا کردن آهنگ‌ها...</div>
+    </div>
+
+  </section>
+
   <button class="inbox-toggle" id="inboxToggle">دیدن نامه‌های این مرورگر</button>
 
   <section class="inbox" id="inbox">
@@ -667,10 +894,17 @@ canvas {
 
 <script type="module">
 
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
 import {
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 } from './Config.js';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
 const $ = id => document.getElementById(id);
 
@@ -1047,9 +1281,338 @@ $('inboxToggle').onclick = () => {
 
 };
 
+/* =================================
+   LITTLE FREQUENCIES PLAYLIST
+================================= */
+
+const trackForm = $('trackForm');
+const trackSource = $('trackSource');
+const youtubeField = $('youtubeField');
+const uploadField = $('uploadField');
+const trackStatus = $('trackFormStatus');
+const publicTracks = $('publicTracks');
+
+const MAX_AUDIO_SIZE = 20 * 1024 * 1024;
+
+trackSource.addEventListener('change', () => {
+
+  const isUpload = trackSource.value === 'upload';
+
+  youtubeField.hidden = isUpload;
+  uploadField.hidden = !isUpload;
+
+  $('youtubeUrl').required = !isUpload;
+  $('audioFile').required = isUpload;
+
+});
+
+function extractYouTubeId(value) {
+
+  try {
+
+    const url = new URL(value.trim());
+
+    let id = '';
+
+    if (
+      url.hostname === 'youtu.be' ||
+      url.hostname === 'www.youtu.be'
+    ) {
+      id = url.pathname.split('/').filter(Boolean)[0] || '';
+    }
+
+    else if (
+      url.hostname === 'youtube.com' ||
+      url.hostname === 'www.youtube.com' ||
+      url.hostname === 'm.youtube.com'
+    ) {
+
+      if (url.pathname === '/watch') {
+        id = url.searchParams.get('v') || '';
+      }
+
+      else if (
+        url.pathname.startsWith('/embed/') ||
+        url.pathname.startsWith('/shorts/')
+      ) {
+        id = url.pathname.split('/')[2] || '';
+      }
+
+    }
+
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+      return null;
+    }
+
+    return id;
+
+  } catch {
+    return null;
+  }
+
+}
+
+function createPublicTrack(track) {
+
+  const article = document.createElement('article');
+  article.className = 'public-track';
+
+  const title = document.createElement('strong');
+  title.textContent = track.title || 'بدون عنوان';
+
+  const sender = document.createElement('small');
+  sender.textContent = 'فرستاده‌شده توسط ' + (track.sender_name || 'ناشناس');
+
+  article.append(title, sender);
+
+  if (track.source_type === 'youtube') {
+
+    const videoId = extractYouTubeId(track.youtube_url || '');
+
+    if (!videoId) return article;
+
+    const frame = document.createElement('iframe');
+
+    frame.src =
+      `https://www.youtube-nocookie.com/embed/${videoId}`;
+
+    frame.title = track.title || 'YouTube player';
+
+    frame.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+
+    frame.allowFullscreen = true;
+    frame.loading = 'lazy';
+
+    article.append(frame);
+
+  }
+
+  else if (
+    track.source_type === 'upload' &&
+    track.public_storage_path
+  ) {
+
+    const { data } = supabase.storage
+      .from('approved-music')
+      .getPublicUrl(track.public_storage_path);
+
+    const audio = document.createElement('audio');
+
+    audio.controls = true;
+    audio.preload = 'none';
+    audio.src = data.publicUrl;
+
+    article.append(audio);
+
+  }
+
+  return article;
+
+}
+
+async function loadPublicTracks() {
+
+  publicTracks.replaceChildren();
+
+  const loading = document.createElement('div');
+  loading.className = 'empty-playlist';
+  loading.textContent = 'در حال دریافت آهنگ‌ها...';
+
+  publicTracks.append(loading);
+
+  const { data, error } = await supabase
+    .from('tracks')
+    .select('id, sender_name, title, source_type, youtube_url, public_storage_path, created_at')
+    .eq('status', 'approved')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+
+    console.error('Playlist loading error:', error);
+
+    publicTracks.replaceChildren();
+
+    const message = document.createElement('div');
+    message.className = 'empty-playlist';
+    message.textContent = 'فعلاً دریافت آهنگ‌ها ممکن نیست. کمی بعد دوباره امتحان کن.';
+
+    publicTracks.append(message);
+
+    return;
+
+  }
+
+  publicTracks.replaceChildren();
+
+  if (!data || !data.length) {
+
+    const empty = document.createElement('div');
+    empty.className = 'empty-playlist';
+    empty.textContent = 'هنوز آهنگی اینجا نیست؛ اولین آهنگ رو تو اضافه کن. ♡';
+
+    publicTracks.append(empty);
+
+    return;
+
+  }
+
+  data.forEach(track => {
+    publicTracks.append(createPublicTrack(track));
+  });
+
+}
+
+trackForm.addEventListener('submit', async event => {
+
+  event.preventDefault();
+
+  const sender = $('trackSender').value.trim();
+  const title = $('trackTitle').value.trim();
+  const sourceType = trackSource.value;
+  const rightsConfirmed = $('rightsConfirm').checked;
+  const submitButton = $('trackSubmit');
+
+  trackStatus.textContent = '';
+
+  if (!sender || !title) {
+    trackStatus.textContent = 'لطفاً اسم و عنوان آهنگ رو وارد کن.';
+    return;
+  }
+
+  if (!rightsConfirmed) {
+    trackStatus.textContent = 'لطفاً تأیید اشتراک‌گذاری آهنگ رو علامت بزن.';
+    return;
+  }
+
+  if (sender.length > 60 || title.length > 120) {
+    trackStatus.textContent = 'اسم یا عنوان آهنگ طولانی‌تر از حد مجازه.';
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'در حال ارسال...';
+
+  let uploadedPath = null;
+
+  try {
+
+    const trackData = {
+      sender_name: sender,
+      title: title,
+      source_type: sourceType,
+      status: 'pending'
+    };
+
+    if (sourceType === 'youtube') {
+
+      const url = $('youtubeUrl').value.trim();
+      const videoId = extractYouTubeId(url);
+
+      if (!videoId) {
+        throw new Error('لینک معتبر YouTube وارد کن.');
+      }
+
+      trackData.youtube_url =
+        `https://www.youtube.com/watch?v=${videoId}`;
+
+    }
+
+    else if (sourceType === 'upload') {
+
+      const file = $('audioFile').files[0];
+
+      if (!file) {
+        throw new Error('اول یک فایل صوتی انتخاب کن.');
+      }
+
+      if (!file.type || !file.type.startsWith('audio/')) {
+        throw new Error('فایلی که انتخاب کردی به‌عنوان فایل صوتی شناسایی نشد.');
+      }
+
+      if (file.size > MAX_AUDIO_SIZE) {
+        throw new Error('حجم فایل باید کمتر از ۲۰ مگابایت باشه.');
+      }
+
+      const originalExtension =
+        file.name.includes('.')
+          ? file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '')
+          : 'audio';
+
+      const extension = originalExtension || 'audio';
+
+      uploadedPath =
+        `submissions/${crypto.randomUUID()}.${extension}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('music-files')
+        .upload(uploadedPath, file, {
+          cacheControl: '3600',
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) {
+        throw uploadError;
+      }
+
+      trackData.storage_path = uploadedPath;
+
+    }
+
+    const { error: insertError } = await supabase
+      .from('tracks')
+      .insert(trackData);
+
+    if (insertError) {
+      throw insertError;
+    }
+
+    trackForm.reset();
+
+    trackSource.value = 'youtube';
+    youtubeField.hidden = false;
+    uploadField.hidden = true;
+
+    $('youtubeUrl').required = true;
+    $('audioFile').required = false;
+
+    trackStatus.textContent =
+      'آهنگت با موفقیت فرستاده شد! بعد از تأیید مدیر اینجا نمایش داده می‌شه. ♡';
+
+  } catch (error) {
+
+    console.error('Track submission error:', error);
+
+    if (uploadedPath) {
+
+      const { error: cleanupError } = await supabase.storage
+        .from('music-files')
+        .remove([uploadedPath]);
+
+      if (cleanupError) {
+        console.warn('Could not clean up uploaded file:', cleanupError);
+      }
+
+    }
+
+    trackStatus.textContent =
+      error.message || 'ارسال آهنگ ناموفق بود. دوباره امتحان کن.';
+
+  } finally {
+
+    submitButton.disabled = false;
+    submitButton.textContent = 'فرستادن آهنگ ♡';
+
+  }
+
+});
+
+loadPublicTracks();
+
 </script>
 
-<!-- MUSIC PLAYER SCRIPT -->
+<!-- EVERLAST MUSIC PLAYER -->
 <script>
 (() => {
 
@@ -1133,10 +1696,8 @@ $('inboxToggle').onclick = () => {
 
   }
 
-  // شروع موسیقی با اولین کلیک کاربر
   document.addEventListener('click', firstInteraction);
 
-  // کنترل پخش و توقف
   button.addEventListener('click', async (event) => {
 
     event.stopPropagation();
