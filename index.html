@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صندوق نامه‌های کوچک</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Special+Elite&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -62,6 +63,66 @@ body:before {
 @keyframes twinkle {
   from {opacity:.25;transform:scale(.8)}
   to {opacity:.9;transform:scale(1.2)}
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+  position:fixed;
+  bottom:24px;
+  left:22px;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.music-button {
+  width:47px;
+  height:47px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:rgba(16,27,54,.94);
+  color:var(--gold);
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(215,183,124,.2);
+  transition:all .3s ease;
+}
+
+.music-button:hover {
+  transform:scale(1.08);
+  box-shadow:0 0 22px rgba(215,183,124,.4);
+}
+
+.music-label {
+  color:#e5d4b8;
+  font:10px "Special Elite",monospace;
+  letter-spacing:1px;
+  background:rgba(16,27,54,.85);
+  padding:7px 10px;
+  border:1px solid rgba(215,183,124,.25);
+  border-radius:20px;
+}
+
+.music-button.playing {
+  animation:musicGlow 2s infinite alternate;
+}
+
+@keyframes musicGlow {
+  from {box-shadow:0 0 8px rgba(215,183,124,.15)}
+  to {box-shadow:0 0 22px rgba(215,183,124,.55)}
+}
+
+@media(max-width:480px) {
+  .music-player {
+    bottom:16px;
+    left:15px;
+  }
+  .music-button {
+    width:43px;
+    height:43px;
+  }
 }
 
 .wrap {
@@ -481,6 +542,22 @@ canvas {
 </head>
 
 <body>
+
+<!-- MUSIC -->
+<audio id="everlastAudio" loop preload="auto">
+  <source src="Will%20Van%20De%20Crommert%20-%20Everlast%20Epic%20Vocal.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-player">
+  <span class="music-label" id="musicLabel">EVERLAST · MUSIC</span>
+  <button
+    class="music-button"
+    id="musicToggle"
+    type="button"
+    aria-label="پخش موسیقی"
+    title="پخش / توقف موسیقی"
+  >♫</button>
+</div>
 
 <span class="star s1">✦</span>
 <span class="star s2">✧</span>
@@ -971,5 +1048,125 @@ $('inboxToggle').onclick = () => {
 };
 
 </script>
+
+<!-- MUSIC PLAYER SCRIPT -->
+<script>
+(() => {
+
+  const audio = document.getElementById('everlastAudio');
+  const button = document.getElementById('musicToggle');
+  const label = document.getElementById('musicLabel');
+
+  let fadeTimer = null;
+  let hasStarted = false;
+
+  audio.volume = 0;
+
+  function updatePlayer() {
+
+    if (audio.paused) {
+      button.textContent = '♫';
+      button.classList.remove('playing');
+      button.setAttribute('aria-label', 'پخش موسیقی');
+      label.textContent = 'EVERLAST · MUSIC';
+    } else {
+      button.textContent = 'Ⅱ';
+      button.classList.add('playing');
+      button.setAttribute('aria-label', 'توقف موسیقی');
+      label.textContent = 'NOW PLAYING · EVERLAST';
+    }
+
+  }
+
+  function fadeIn() {
+
+    clearInterval(fadeTimer);
+
+    audio.volume = 0;
+
+    fadeTimer = setInterval(() => {
+
+      if (audio.paused) {
+        clearInterval(fadeTimer);
+        return;
+      }
+
+      if (audio.volume < 0.4) {
+        audio.volume = Math.min(0.4, audio.volume + 0.025);
+      } else {
+        clearInterval(fadeTimer);
+      }
+
+    }, 100);
+
+  }
+
+  async function playMusic() {
+
+    try {
+
+      await audio.play();
+
+      hasStarted = true;
+      fadeIn();
+      updatePlayer();
+
+    } catch (error) {
+
+      console.log('Music playback error:', error);
+
+      label.textContent = 'TAP TO PLAY';
+
+    }
+
+  }
+
+  function firstInteraction(event) {
+
+    if (event.target.closest('#musicToggle')) return;
+
+    document.removeEventListener('click', firstInteraction);
+
+    if (!hasStarted) {
+      playMusic();
+    }
+
+  }
+
+  // شروع موسیقی با اولین کلیک کاربر
+  document.addEventListener('click', firstInteraction);
+
+  // کنترل پخش و توقف
+  button.addEventListener('click', async (event) => {
+
+    event.stopPropagation();
+
+    document.removeEventListener('click', firstInteraction);
+
+    if (audio.paused) {
+
+      await playMusic();
+
+    } else {
+
+      clearInterval(fadeTimer);
+      audio.pause();
+      updatePlayer();
+
+    }
+
+  });
+
+  audio.addEventListener('play', updatePlayer);
+  audio.addEventListener('pause', updatePlayer);
+
+  audio.addEventListener('error', () => {
+    label.textContent = 'MUSIC UNAVAILABLE';
+    console.error('Everlast audio file could not be loaded.');
+  });
+
+})();
+</script>
+
 </body>
 </html>
