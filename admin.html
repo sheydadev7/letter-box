@@ -1,20 +1,94 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صندوق خصوصی نامه‌ها</title>
+  <title>پنل مدیریت صندوق نامه‌ها</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-section {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid #eadbd4;
+    }
+
+    .admin-section h2 {
+      margin-bottom: 8px;
+    }
+
+    .section-description {
+      color: #987e77;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .track-card {
+      background: #fff;
+      border: 1px solid #eadbd4;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+      text-align: right;
+    }
+
+    .track-card p {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .track-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .track-actions button {
+      flex: 1;
+      min-width: 100px;
+      padding: 10px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .approve-track {
+      background: #668b70;
+    }
+
+    .reject-track {
+      background: #b9877e;
+    }
+
+    .delete-track {
+      background: #555;
+    }
+
+    .track-player {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .track-status {
+      font-size: 12px;
+      color: #987e77;
+      margin-top: 6px;
+    }
+  </style>
 </head>
+
 <body>
   <main class="postbox">
     <header>
       <p class="eyebrow">PRIVATE LETTERBOX</p>
       <h1>صندوق نامه‌های من</h1>
-      <p>نامه‌هایی که برایت فرستاده‌اند ♡</p>
+      <p>نامه‌ها و آهنگ‌هایی که برایت فرستاده‌اند ♡</p>
     </header>
 
     <section class="letter-card">
+
       <form id="loginForm">
         <label for="email">ایمیل مدیر</label>
         <input id="email" type="email" required>
@@ -26,11 +100,34 @@
       </form>
 
       <p id="status" role="status"></p>
-      <div id="letters"></div>
+
+      <div id="adminContent" hidden>
+
+        <section class="admin-section">
+          <h2>نامه‌های دریافتی ♡</h2>
+          <div id="letters"></div>
+        </section>
+
+        <section class="admin-section">
+          <h2>Little Frequencies ♫</h2>
+          <p class="section-description">
+            آهنگ‌های ارسال‌شده رو بررسی کن و موارد دلخواهت رو تأیید کن.
+          </p>
+
+          <h3>در انتظار بررسی</h3>
+          <div id="pendingTracks"></div>
+
+          <h3 style="margin-top:24px;">آهنگ‌های منتشرشده</h3>
+          <div id="approvedTracks"></div>
+        </section>
+
+      </div>
+
       <button id="logout" type="button" hidden>خروج از حساب</button>
     </section>
   </main>
 
-  <script type="module" src="admin.js?v=2"></script>
+  <script type="module" src="admin.js?v=3"></script>
 </body>
 </html>
+
